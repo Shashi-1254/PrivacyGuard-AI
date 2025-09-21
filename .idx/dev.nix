@@ -11,7 +11,9 @@
     pkgs.bun
   ];
   # Sets environment variables in the workspace
-  env = {};
+  env = {
+    GOOGLE_APPLICATION_CREDENTIALS = "${pkgs.lib.escapeShellArg (./serviceAccountKey.json)}";
+  };
   idx = {
     # Search for the extensions you want on https://open-vsx.org/ and use "publisher.id"
     extensions = [
